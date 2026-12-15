@@ -8,7 +8,14 @@
 
 ## Commands
 
-None. There is no code, build or test here. To see what is published:
+There is no build or product test here. Before every push, read and run the scoped plan (the scope map is `scripts/ci-scope.mjs`; notable-site-ops `standards/engineering.md`, "Checks match what changed"; a file no rule maps fails the plan, so add a rule in the same change):
+
+```bash
+node scripts/verify-scoped.mjs --changed --dry-run
+node scripts/verify-scoped.mjs --changed
+```
+
+To see what is published:
 
 ```bash
 gh release list --repo Notable-Design-Co/zens-finance-releases
